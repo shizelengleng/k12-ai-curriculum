@@ -1,0 +1,24 @@
+# 本机凭据与运行数据不入库；只跟踪空白示例配置。
+**/config.ini
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+**/my_voice.wav
+**/reply.mp3
+**/reply.wav
+*.log
+*.pt
+*.pth
+*.onnx
+gradio_cached_examples/
+flagged/
