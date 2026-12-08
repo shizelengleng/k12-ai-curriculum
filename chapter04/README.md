@@ -14,6 +14,17 @@ cd chapter04
 
 后续命令均在 `chapter04` 目录执行。如已使用自己的 Python 环境，可将 `..\.venv\Scripts\python.exe` 换成该环境的 `python`。不要把命令提示符或代码块的反引号一起复制。
 
+## 固定版本复现（推荐）
+
+本次验证平台为 Windows x64、Python 3.11.15、CPU。先按上文创建环境并进入 `chapter04`，再安装完整快照：
+
+```powershell
+..\.venv\Scripts\python.exe -m pip install -r requirements-win-py311.lock.txt
+..\.venv\Scripts\python.exe -m pip check
+```
+
+快照固定了直接及间接依赖，并通过 PyTorch CPU 源安装匹配的 torch/torchvision。首次安装与模型准备需要网络，可能下载数百 MB。其他系统或 Python 版本可参考分项依赖文件安装，但尚未在本次验证中覆盖。
+
 ## 1. 先观察离线规则应答
 
 ```powershell
@@ -82,4 +93,4 @@ notepad config.ini
 - [常见问题与排查](docs/常见问题与排查.md)
 - [系统图与图片来源](docs/图片来源与使用建议.md)
 
-验证范围见根目录说明；云服务需要自行开通相应接口，具体权限与计费以服务商为准。
+详细验证证据见 [复现报告](docs/复现报告.md)；云服务需要自行开通相应接口，具体权限与计费以服务商为准。

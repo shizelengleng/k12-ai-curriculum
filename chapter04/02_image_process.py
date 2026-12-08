@@ -22,7 +22,8 @@ demo = gr.Interface(
         gr.Radio(["灰度图", "保持原图"], value="灰度图",
                  label="选择处理方式"),
     ],
-    outputs=gr.Image(label="处理结果"),
+    # 使用无损 PNG，避免界面默认压缩影响像素与颜色对照。
+    outputs=gr.Image(label="处理结果", format="png"),
     title="图片处理实验",
     description="选择图片和处理方式，点击提交，比较处理前后的变化。",
 )
